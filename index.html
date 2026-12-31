@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Commute Lab Chile · Viajes al trabajo en Chile (Censo 2024)</title>
+    <meta
+      name="description"
+      content="Plataforma abierta y gratuita para explorar los viajes al trabajo en Chile con datos del Censo de Población y Vivienda 2024 (INE)."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Commute Lab Chile · Viajes al trabajo (Censo 2024)" />
+    <meta
+      property="og:description"
+      content="Una de cada tres personas ocupadas cruza su comuna para trabajar. Explora flujos, roles laborales, áreas funcionales, exposición laboral y evolución 2002–2024 en Chile."
+    />
+    <meta property="og:image" content="./og/commute-lab-og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Commute Lab Chile · Viajes al trabajo (Censo 2024)" />
+    <meta
+      name="twitter:description"
+      content="Explora los viajes al trabajo en las 345 comunas y 16 regiones de Chile con datos del Censo 2024 (INE)."
+    />
+    <meta name="twitter:image" content="./og/commute-lab-og.png" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Ccircle cx='11' cy='11' r='4' fill='%23F28AD8'/%3E%3Ccircle cx='11' cy='11' r='9' fill='none' stroke='%23FBBF5B' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-DwGorLEs.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DB-r9U4E.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido" data-t="skip">Ir al contenido principal</a>
+
+    <div class="cl-loader" id="cl-loader" role="status" aria-live="polite">
+      <span class="cl-loader-text" data-t="loading">Cargando datos del Censo 2024…</span>
+      <span class="cl-loader-bar" aria-hidden="true"><span id="cl-loader-fill"></span></span>
+      <span id="cl-loader-kb">0 KB</span>
+    </div>
+
+    <header class="cl-top" id="cl-top">
+      <a class="cl-brand" href="#portada">
+        <svg viewBox="0 0 22 22" aria-hidden="true">
+          <circle cx="11" cy="11" r="4" fill="var(--acc)" />
+          <circle cx="11" cy="11" r="9" fill="none" stroke="var(--acc2)" stroke-width="1.6" stroke-opacity="0.85" />
+        </svg>
+        <span>Commute Lab Chile</span>
+      </a>
+
+      <nav class="cl-nav" aria-label="Secciones" data-aria="nav_label">
+        <a href="#portada" class="on" aria-current="location" data-t="nav_hero">Portada</a>
+        <a href="#explorar" data-t="nav_map">Explorar</a>
+        <a href="#comuna" data-t="nav_com">Tu comuna</a>
+        <a href="#roles" data-t="nav_roles">Roles</a>
+        <a href="#chile" data-t="nav_chile">Chile</a>
+        <a href="#dependencia" data-t="nav_dep">Dependencia</a>
+        <a href="#tiempo" data-t="nav_time">2002 a 2024</a>
+      </nav>
+
+      <div class="cl-top-actions">
+        <button class="cl-theme" id="cl-theme" type="button"></button>
+        <button
+          class="cl-lang"
+          id="cl-lang"
+          type="button"
+          data-t="lang_btn"
+          aria-label="Cambiar idioma / Change language"
+        >
+          EN
+        </button>
+      </div>
+
+      <div class="cl-pbar" aria-hidden="true"><u id="cl-pbar-fill"></u></div>
+    </header>
+
+    <main id="contenido">
+      <noscript>
+        <div class="cl-noscript">
+          <h2>Commute Lab Chile</h2>
+          <p>
+            Esta plataforma interactiva requiere JavaScript para mostrar los mapas y gráficos de viajes al trabajo en
+            Chile. Según el Censo de Población y Vivienda 2024 (INE), 2.842.556 de 7.791.623 personas ocupadas (36,5%)
+            cruzan el límite de su comuna para ir a trabajar.
+          </p>
+          <p>Fuente: Censo de Población y Vivienda 2024, Instituto Nacional de Estadísticas (INE).</p>
+        </div>
+      </noscript>
+
+      <section id="portada" aria-label="Portada" data-aria="nav_hero"></section>
+
+      <section id="explorar">
+        <div class="cl-act-h">
+          <h2 data-t="map_title">Elige una comuna y mira hacia dónde viaja su gente</h2>
+          <p data-t="map_sub">
+            Cada punto que avanza es gente camino al trabajo. Cambia entre quienes salen y quienes llegan, o pasa a la
+            vista de cercanía: cada destino conserva su dirección y queda más cerca mientras más gente viaja hacia él.
+          </p>
+        </div>
+        <div class="cl-root" id="viewer-root"></div>
+      </section>
+
+      <section id="comuna">
+        <div class="cl-act-h">
+          <h2 data-t="com_title">Tu comuna, en detalle</h2>
+          <p data-t="com_sub">
+            Cuántas personas se quedan, adónde van, cómo viajan y qué tan lejos les queda el trabajo. Todo cambia con la
+            comuna que elijas, aquí o en el mapa.
+          </p>
+        </div>
+        <div class="cl-root" id="commune-root"></div>
+      </section>
+
+      <section id="roles">
+        <div class="cl-act-h">
+          <h2 data-html="ro_title_html">Cada comuna juega <em>un rol</em></h2>
+          <p data-t="ro_sub">
+            Hacia la derecha, comunas que reciben más trabajadores de los que envían. Hacia arriba, comunas donde casi
+            todo el mundo trabaja en otra parte. Toca cualquier círculo para elegir esa comuna.
+          </p>
+        </div>
+        <div class="cl-root" id="roles-root"></div>
+      </section>
+
+      <section id="chile">
+        <div class="cl-act-h">
+          <h2 data-t="ch_title">Cómo va a trabajar cada región</h2>
+          <p data-t="ch_sub">
+            Las 16 regiones lado a lado, en tres paños: norte, centro y sur. Elige un modo de transporte u otro
+            indicador: en magenta, las regiones sobre el promedio de Chile; en ámbar, las que están bajo él. Toca una
+            región para ver cómo viaja su gente.
+          </p>
+        </div>
+        <div class="cl-root" id="regions-root"></div>
+      </section>
+
+      <section id="dependencia">
+        <div class="cl-act-h">
+          <h2 id="dep-h">¿Y si un día no se puede llegar a <em>Santiago</em>?</h2>
+          <p data-t="dep_sub">
+            Un puente cortado, un paro o una falla de Metro no afectan a todas las comunas por igual. Elige un destino
+            laboral y mira qué comunas quedan más expuestas.
+          </p>
+        </div>
+        <div class="cl-root" id="dependencia-root"></div>
+      </section>
+
+      <section id="tiempo">
+        <div class="cl-act-h">
+          <h2 data-html="ti_title_html">En 22 años el norte se volvió <em>destino</em></h2>
+          <p data-html="ti_sub_html">
+            En 2002, Antofagasta, Atacama y Tarapacá recibían el 21% de quienes trabajaban en otra región. Hoy reciben
+            el <b>41,1%</b>.
+          </p>
+        </div>
+        <div class="cl-root" id="tiempo-root"></div>
+      </section>
+    </main>
+
+    <footer class="cl-foot">
+      <div>
+        <strong class="cl-foot-brand">Commute Lab Chile</strong>
+        <p class="cl-foot-label" data-t="src_h">Fuentes y referencias</p>
+        <ul class="cl-foot-srcs" data-html="src_list_html"></ul>
+        <p class="cl-foot-author" data-html="author_html"></p>
+      </div>
+      <div class="cl-foot-acts">
+        <a class="cl-share" id="cl-share" href="#" target="_blank" rel="noopener noreferrer" data-t="share">
+          Compartir en LinkedIn
+        </a>
+        <a
+          class="cl-foot-ln"
+          href="https://www.linkedin.com/in/rocio-valderrama-perez/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96ZM3 9h3.96v12H3V9Zm7.28 0H14v1.64h.06c.52-.98 1.79-2.02 3.68-2.02 3.94 0 4.66 2.59 4.66 5.96V21h-3.96v-5.68c0-1.35-.03-3.1-1.89-3.1-1.89 0-2.18 1.48-2.18 3v5.78H10.28V9Z"/>
+          </svg>
+          <span data-t="author_ln">LinkedIn de Rocío Valderrama</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </footer>
+
+  </body>
+</html>
